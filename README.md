@@ -1,3 +1,10 @@
+---
+title: CaseScreen
+emoji: ⚖️
+sdk: docker
+app_port: 7860
+---
+
 # CaseScreen
 
 Advocate case-screening assistant that turns manual intake and legal research into an explainable **Case Strength Indicator** report.
