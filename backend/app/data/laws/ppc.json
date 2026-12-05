@@ -1,0 +1,50 @@
+[
+  {
+    "act": "Pakistan Penal Code (PPC)",
+    "section": "Section 489-F",
+    "title": "Dishonestly issuing a cheque",
+    "short_text": "Dishonestly issuing a cheque towards repayment of a loan or fulfilment of an obligation which is dishonoured on presentation; punishable with imprisonment up to 3 years, fine, or both.",
+    "keywords": ["cheque", "dishonour", "dishonoured", "bounce", "bounced", "489-f", "489f", "bank memo", "repayment", "loan", "insufficient funds"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Pakistan Penal Code (PPC)",
+    "section": "Section 420",
+    "title": "Cheating and dishonestly inducing delivery of property",
+    "short_text": "Whoever cheats and thereby dishonestly induces any person to deliver property or valuable security faces imprisonment up to 7 years and fine.",
+    "keywords": ["cheating", "fraud", "420", "false promise", "induced", "deception", "cheque", "advance payment"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Pakistan Penal Code (PPC)",
+    "section": "Section 379",
+    "title": "Punishment for theft",
+    "short_text": "Dishonestly taking movable property out of possession of any person without consent; punishable with imprisonment up to 3 years, fine, or both.",
+    "keywords": ["theft", "stolen", "mobile", "phone", "snatching", "379", "bike", "motorcycle", "property"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Pakistan Penal Code (PPC)",
+    "section": "Section 382",
+    "title": "Theft after preparation made for causing death, hurt or restraint",
+    "short_text": "Aggravated theft or snatching committed after preparation for causing hurt or fear of instant hurt; punishable up to 10 years imprisonment and fine.",
+    "keywords": ["snatching", "mobile", "weapon", "382", "robbery", "threat", "theft", "pistol", "hurt"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Pakistan Penal Code (PPC)",
+    "section": "Section 324",
+    "title": "Attempt to commit qatl-i-amd (firing / attempt to murder)",
+    "short_text": "Doing an act with intention or knowledge to cause death, such as firing with a firearm; punishable up to 10 years (and higher if hurt is caused).",
+    "keywords": ["firing", "firearm", "gunshot", "shot", "324", "attempt to murder", "injured", "bullet", "pistol"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Pakistan Penal Code (PPC)",
+    "section": "Section 337-F / 337-A",
+    "title": "Causing hurt (jurh / shajjah)",
+    "short_text": "Covers physical injuries caused during assault or firing, corroborated by a Medico-Legal Certificate (MLC).",
+    "keywords": ["hurt", "injury", "injured", "mlc", "medical", "firing", "assault", "337"],
+    "last_checked": "2026-12-01"
+  }
+]

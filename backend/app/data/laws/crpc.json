@@ -1,0 +1,26 @@
+[
+  {
+    "act": "Code of Criminal Procedure (CrPC)",
+    "section": "Section 154",
+    "title": "Information in cognizable cases (FIR)",
+    "short_text": "Mandatory registration of a First Information Report (FIR) by the officer in charge of a police station for cognizable offences such as 489-F, 379, or 324 PPC.",
+    "keywords": ["fir", "police", "station", "cognizable", "154", "report", "theft", "firing", "489-f"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Code of Criminal Procedure (CrPC)",
+    "section": "Section 22-A / 22-B",
+    "title": "Ex-officio Justice of Peace direction for FIR registration",
+    "short_text": "Allows an aggrieved person to petition the Sessions Judge / Justice of Peace when police refuse or delay registering an FIR.",
+    "keywords": ["refused fir", "police refused", "22-a", "22a", "justice of peace", "delay", "complaint", "theft", "firing", "cheque"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Code of Criminal Procedure (CrPC)",
+    "section": "Section 497 / 498",
+    "title": "Bail in non-bailable offences and pre-arrest bail",
+    "short_text": "Governs post-arrest and pre-arrest bail standards depending on whether the offence falls within the prohibitory clause.",
+    "keywords": ["bail", "497", "498", "arrest", "pre-arrest", "non-bailable", "489-f", "324"],
+    "last_checked": "2026-12-01"
+  }
+]

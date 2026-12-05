@@ -1,0 +1,12 @@
+{
+  "case_type": "Cheque dishonour (Section 489-F PPC)",
+  "summary": "A wholesale supplier delivered fabric worth PKR 1,450,000 against a written supply invoice. The buyer issued a post-dated bank cheque for PKR 1,450,000 toward repayment of the invoice balance. Upon presentation at the bank, the cheque was returned unpaid with a bank dishonour memo citing insufficient funds. A formal legal notice was served demanding payment within 15 days, and two warehouse staff members witnessed the cheque handover.",
+  "incident_date": "2026-10-15",
+  "evidence": [
+    "Main document or proof",
+    "Official record (FIR, bank, medical)",
+    "Written agreement or invoice",
+    "Legal notice sent",
+    "Witnesses"
+  ]
+}

@@ -1,0 +1,18 @@
+[
+  {
+    "act": "Negotiable Instruments Act, 1881",
+    "section": "Section 138 / Order XXXVII CPC",
+    "title": "Summary suit & civil recovery on negotiable instruments",
+    "short_text": "Enables civil recovery on a dishonoured cheque via a summary suit under Order XXXVII CPC within 3 years from accrual of cause of action.",
+    "keywords": ["cheque", "dishonour", "recovery", "order xxxvii", "37", "cpc", "civil suit", "negotiable", "promissory", "invoice"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Contract Act, 1872",
+    "section": "Section 73",
+    "title": "Compensation for loss or damage caused by breach of contract",
+    "short_text": "Entitles the injured party to recover compensation for direct loss caused by a party's breach of written or implied contract.",
+    "keywords": ["contract", "agreement", "breach", "invoice", "payment", "damages", "loss", "commercial"],
+    "last_checked": "2026-12-01"
+  }
+]

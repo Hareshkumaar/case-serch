@@ -1,0 +1,50 @@
+[
+  {
+    "act": "Prevention of Electronic Crimes Act (PECA), 2016",
+    "section": "Sections 3, 4 & 20",
+    "title": "Unauthorized access, data interference, and online harassment",
+    "short_text": "Criminalizes unauthorized access to information systems or data (hacking, WhatsApp/account takeover), copying/theft of data, and online defamation/harassment; investigated by FIA Cyber Crime.",
+    "keywords": ["peca", "cyber", "cybercrime", "hack", "hacked", "whatsapp", "account", "data", "leak", "fia", "unauthorized access", "harassment", "blackmail", "online"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Qanun-e-Shahadat Order, 1984",
+    "section": "Article 164",
+    "title": "Production of evidence via modern electronic devices",
+    "short_text": "Permits digital evidence such as WhatsApp chats, call logs, IP records, CCTV footage, and forensic reports when properly authenticated.",
+    "keywords": ["whatsapp", "digital", "electronic", "forensic", "screenshot", "cctv", "log", "email", "cyber", "hack", "peca", "evidence"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Specific Relief Act, 1877",
+    "section": "Sections 42 & 54 (Order XXXIX Rules 1 & 2 CPC)",
+    "title": "Suit for declaration and permanent / temporary injunction (stay order)",
+    "short_text": "Allows a civil court to declare legal title/rights and restrain illegal dispossession, misuse of data/trade secrets, or interference.",
+    "keywords": ["stay", "injunction", "declaration", "property", "land", "possession", "dispossession", "encroachment", "boundary", "title", "misuse"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Constitution of Pakistan, 1973",
+    "section": "Article 199",
+    "title": "Constitutional writ jurisdiction of the High Court",
+    "short_text": "Empowers High Courts to set aside unlawful acts of public authorities or quash illegal proceedings where no adequate alternate remedy exists.",
+    "keywords": ["writ", "199", "quashing", "quash", "high court", "illegal", "police", "fia", "authority", "fundamental rights"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Family Courts Act, 1964",
+    "section": "Section 5 & Schedule",
+    "title": "Dissolution of marriage (Khula), dower, maintenance & custody",
+    "short_text": "Gives Family Courts exclusive jurisdiction over khula, divorce, haq mehr, maintenance, and child custody disputes.",
+    "keywords": ["khula", "divorce", "marriage", "maintenance", "custody", "dower", "haq mehr", "family", "wife", "husband"],
+    "last_checked": "2026-12-01"
+  },
+  {
+    "act": "Rent Restriction / Premises Laws",
+    "section": "Ejectment for Default / Personal Need",
+    "title": "Tenant eviction and arrears of rent",
+    "short_text": "Landlord may seek eviction before the Rent Controller/Tribunal on default in rent, expiry of tenancy, or bona fide personal need.",
+    "keywords": ["tenant", "landlord", "rent", "eviction", "ejectment", "lease", "tenancy", "premises", "vacate", "shop", "house"],
+    "last_checked": "2026-12-01"
+  }
+]

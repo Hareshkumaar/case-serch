@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CaseScreen | Advocate Case Screening Assistant</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <a href="#home" class="brand">
+      <span class="mark" aria-hidden="true">CS</span>
+      <span>CaseScreen</span>
+    </a>
+  </header>
+
+  <!-- Screen 1: Landing page -->
+  <section id="screen-home" class="screen">
+    <h1>Decide faster which cases to take.</h1>
+    <p class="lead">Enter case details or upload a PDF to match Pakistani laws, review 3 similar judgments, and get an explainable strength indicator.</p>
+
+    <div class="actions">
+      <a href="#case" class="btn primary">Check a case</a>
+      <button type="button" id="btn-sample" class="btn outline">See sample report</button>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-box" aria-hidden="true">§</div>
+        <strong>Laws</strong>
+        <span>The rules that apply</span>
+      </div>
+      <div class="pillar">
+        <div class="pillar-box" aria-hidden="true">⚖</div>
+        <strong>Similar judgments</strong>
+        <span>3 recent cases</span>
+      </div>
+      <div class="pillar">
+        <div class="pillar-box" aria-hidden="true">◎</div>
+        <strong>Strength score</strong>
+        <span>Clear, with reasons</span>
+      </div>
+    </div>
+
+    <p class="disclaimer">Decision support only. Demo uses sample data.</p>
+  </section>
+
+  <!-- Screen 2: Case form -->
+  <section id="screen-case" class="screen" hidden>
+    <div class="sec-top">
+      <h2>Check a case</h2>
+      <div class="sample-links" id="sample-links"></div>
+    </div>
+
+    <form id="case-form" novalidate>
+      <div class="field">
+        <label for="case-type">Case category or keywords (2–4 words)</label>
+        <input id="case-type" list="case-type-list" required placeholder="Pick a category or type 2–4 keywords (e.g. whatsapp hack, pre-arrest bail, tenant eviction)">
+        <datalist id="case-type-list">
+          <option value="Cheque dishonour (Section 489-F PPC)">
+          <option value="Mobile theft / snatching (Section 379 / 382 PPC)">
+          <option value="Firing / attempt to murder (Section 324 PPC)">
+          <option value="Cybercrime / data theft (PECA 2016)">
+          <option value="Pre-arrest / post-arrest bail (Section 497 / 498 CrPC)">
+          <option value="Breach of contract / recovery">
+          <option value="Property / boundary dispute / stay order">
+          <option value="Tenant eviction / rent arrears">
+          <option value="Family / khula / maintenance">
+          <option value="Constitutional writ petition (Article 199)">
+          <option value="FIR registration (Section 22-A / 22-B CrPC)">
+          <option value="Cheating / fraud (Section 420 PPC)">
+        </datalist>
+        <p class="hint">Not in the list? Type any 2–4 keywords here — AI classifies the category and searches on it alongside your separate description below.</p>
+      </div>
+
+      <div class="field">
+        <label for="case-summary">Case description — what happened? (separate details)</label>
+        <textarea id="case-summary" rows="6" required placeholder="Describe key dates, facts, amounts, and documents separately (avoid real client names in demo)..."></textarea>
+      </div>
+
+      <div class="field">
+        <label for="case-file">Long case? Upload a PDF (max 10 MB)</label>
+        <label class="upload-box" for="case-file">
+          <span id="upload-label">Choose file (.pdf or .txt, max 10 MB)</span>
+          <input id="case-file" type="file" accept=".pdf,.txt">
+        </label>
+        <p class="hint" id="upload-hint" hidden></p>
+      </div>
+
+      <div class="field">
+        <label for="case-date">Date of incident</label>
+        <input id="case-date" type="date">
+      </div>
+
+      <fieldset class="field evidence-group">
+        <legend>Evidence you have</legend>
+        <label class="chk"><input type="checkbox" name="evidence" value="Main document or proof"> Main document or proof</label>
+        <label class="chk"><input type="checkbox" name="evidence" value="Official record (FIR, bank, medical)"> Official record (FIR, bank, medical)</label>
+        <label class="chk"><input type="checkbox" name="evidence" value="Written agreement or invoice"> Written agreement or invoice</label>
+        <label class="chk"><input type="checkbox" name="evidence" value="Legal notice sent"> Legal notice sent</label>
+        <label class="chk"><input type="checkbox" name="evidence" value="Witnesses"> Witnesses</label>
+      </fieldset>
+
+      <p class="err-msg" id="form-error" role="alert" hidden></p>
+
+      <button type="submit" class="btn primary" id="btn-analyze">Analyze case</button>
+    </form>
+
+    <!-- Progress screen shown during analysis -->
+    <div id="loading-view" class="loading-view" hidden>
+      <h3>Analyzing your case...</h3>
+      <ol class="progress-steps" id="progress-steps">
+        <li data-idx="0">Reading your case</li>
+        <li data-idx="1">Finding similar judgments</li>
+        <li data-idx="2">Scoring your case</li>
+      </ol>
+      <p class="hint">Usually finishes in 10–30 seconds.</p>
+    </div>
+  </section>
+
+  <!-- Screen 3: Report -->
+  <section id="screen-report" class="screen" hidden>
+    <div class="report-top">
+      <a href="#case" class="btn outline small">Edit case</a>
+    </div>
+
+    <div class="score-head">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 96 96" width="96" height="96" class="ring-svg" aria-hidden="true">
+          <circle cx="48" cy="48" r="40" class="ring-track"></circle>
+          <circle cx="48" cy="48" r="40" class="ring-val" id="ring-val" stroke-dasharray="251.3" stroke-dashoffset="251.3"></circle>
+        </svg>
+        <strong id="rep-score">0</strong>
+      </div>
+      <div>
+        <div class="rep-label" id="rep-label">Strong</div>
+        <div class="rep-indicator">Case Strength Indicator</div>
+        <div class="rep-suggestion" id="rep-suggestion">Suggestion: Take</div>
+        <div class="rep-meta" id="rep-meta" hidden></div>
+      </div>
+    </div>
+
+    <div class="rep-sec">
+      <h3>Summary</h3>
+      <p id="rep-summary"></p>
+    </div>
+
+    <div class="rep-sec" id="rep-intake-sec" hidden>
+      <h3>5-Part Case Breakdown</h3>
+      <ul class="bullet-list" id="rep-intake"></ul>
+    </div>
+
+    <div class="rep-sec" id="rep-geval-sec" hidden>
+      <h3>4-Part G-Eval Breakdown</h3>
+      <ul class="clean-list" id="rep-geval"></ul>
+    </div>
+
+    <div class="rep-sec">
+      <h3>Relevant law</h3>
+      <ul class="clean-list" id="rep-laws"></ul>
+    </div>
+
+    <div class="rep-sec">
+      <h3>Time limit</h3>
+      <p id="rep-limitation"></p>
+    </div>
+
+    <div class="rep-sec">
+      <h3>Strong points</h3>
+      <ul class="bullet-list" id="rep-strong"></ul>
+    </div>
+
+    <div class="rep-sec">
+      <h3>Risks and gaps</h3>
+      <ul class="bullet-list" id="rep-risks"></ul>
+    </div>
+
+    <div class="rep-sec">
+      <h3>Similar cases (<span id="rep-cases-count">0</span>)</h3>
+      <div class="cases-list" id="rep-cases"></div>
+    </div>
+
+    <footer class="rep-foot">
+      <p id="rep-disclaimer">Decision support only. Not legal advice. Always verify laws and judgments before relying on them.</p>
+      <p class="footnote" id="rep-footnote"></p>
+    </footer>
+  </section>
+</div>
+
+<script src="api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
