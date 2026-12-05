@@ -1,0 +1,8 @@
+.env
+.git
+.venv
+backend/.venv
+backend/casescreen.db*
+backend/.pytest_cache
+**/__pycache__
+**/*.pyc

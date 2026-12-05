@@ -1,10 +1,11 @@
 from concurrent.futures import ThreadPoolExecutor
+import io
 import re
-import pymupdf as fitz
+from pypdf import PdfReader
 
 
 def read_uploaded_file(content: bytes, filename: str) -> dict:
-    """Extract clean text from PDF (PyMuPDF) or TXT. Flags scanned PDFs with ocr_needed."""
+    """Extract clean text from PDF (pypdf) or TXT. Flags scanned PDFs with ocr_needed."""
     ext = (filename or "").lower().rsplit(".", 1)[-1]
     if ext == "txt":
         text = content.decode("utf-8", errors="ignore")
@@ -12,11 +13,8 @@ def read_uploaded_file(content: bytes, filename: str) -> dict:
         return {"text": cleaned, "ocr_needed": len(cleaned) < 20}
 
     if ext == "pdf":
-        doc = fitz.open(stream=content, filetype="pdf")
-        pages_text = []
-        for page in doc:
-            pages_text.append(page.get_text("text") or "")
-        doc.close()
+        reader = PdfReader(io.BytesIO(content))
+        pages_text = [(page.extract_text() or "") for page in reader.pages]
         raw = "\n".join(pages_text)
         cleaned = re.sub(r"[ \t]+", " ", raw)
         cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()

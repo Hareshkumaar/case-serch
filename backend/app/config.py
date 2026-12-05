@@ -19,7 +19,10 @@ XAI_MODEL = os.getenv("XAI_MODEL", "grok-3-mini").strip()
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite-preview").strip()
 GEMINI_THINKING_BUDGET = int(os.getenv("GEMINI_THINKING_BUDGET", "0").strip() or "0")
 
-DB_PATH = str(BASE_DIR / "casescreen.db")
+DB_PATH = os.getenv(
+    "DB_PATH",
+    "/tmp/casescreen.db" if os.getenv("VERCEL") else str(BASE_DIR / "casescreen.db"),
+)
 
 # EDIT HERE: Trusted Pakistani legal sources for judgment lookup
 TRUSTED_JUDGMENT_DOMAINS = [

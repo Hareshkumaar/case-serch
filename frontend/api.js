@@ -11,6 +11,7 @@ async function uploadCaseFile(file) {
   const fd = new FormData();
   fd.append('file', file);
   const res = await fetch(`${API_BASE}/upload`, { method: 'POST', body: fd });
+  if (res.status === 413) throw new Error('File too large for serverless upload (max 4.5 MB).');
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.detail || 'Could not read uploaded file.');
   return data;

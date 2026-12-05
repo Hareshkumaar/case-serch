@@ -42,16 +42,18 @@ def _fetch_single(hit: dict) -> dict:
                 ctype = resp.headers.get("content-type", "").lower()
                 if "pdf" in ctype or url.lower().endswith(".pdf"):
                     try:
-                        import pymupdf as fitz
-                        doc = fitz.open(stream=resp.content, filetype="pdf")
-                        if len(doc) <= 4:
-                            raw_pdf = " ".join((p.get_text("text") or "") for p in doc)
+                        import io
+                        from pypdf import PdfReader
+
+                        reader = PdfReader(io.BytesIO(resp.content))
+                        pages = reader.pages
+                        if len(pages) <= 4:
+                            raw_pdf = " ".join((p.extract_text() or "") for p in pages)
                         else:
-                            head_pdf = " ".join((p.get_text("text") or "") for p in doc[:2])
-                            tail_pdf = " ".join((p.get_text("text") or "") for p in doc[-2:])
+                            head_pdf = " ".join((p.extract_text() or "") for p in pages[:2])
+                            tail_pdf = " ".join((p.extract_text() or "") for p in pages[-2:])
                             raw_pdf = f"{head_pdf} [...] {tail_pdf}"
                         text = _head_tail(raw_pdf, 4500)
-                        doc.close()
                     except Exception:
                         pass
                 else:
